@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Azure Blob Storage File Uploader</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="/static/css/app.css">
+</head>
+<body>
+    <div class="page">
+        <div class="sidebar">
+            <div class="top-row ps-3 navbar navbar-dark">
+                <div class="container-fluid">
+                    <a class="navbar-brand" href="">Azure Blob Upload</a>
+                </div>
+            </div>
+            <input type="checkbox" title="Navigation menu" class="navbar-toggler" />
+            <div class="nav-scrollable" onclick="document.querySelector('.navbar-toggler').click()">
+                <nav class="flex-column">
+                    <div class="nav-item px-3">
+                        <a class="nav-link active" href="">
+                            <i class="bi bi-house-door-fill"></i> Home
+                        </a>
+                    </div>
+                </nav>
+            </div>
+        </div>
+
+        <main>
+            <div class="top-row px-4">
+                <a href="https://learn.microsoft.com/python/api/overview/azure/storage-blob-readme?view=azure-python" target="_blank">About</a>
+            </div>
+
+            <article class="content px-4">
+                <h2>Existing Files</h2>
+                <div id="existing-files">
+                    <p class="text-muted">Loading...</p>
+                </div>
+
+                <h2>Upload Single File</h2>
+                <div class="upload-section" id="single-upload" data-max-files="1">
+                    <div class="input-group mb-3">
+                        <span class="input-group-text"><button class="btn" onclick="triggerFileInput('single-upload')">Upload</button></span>
+                        <input type="text" class="form-control" id="single-url-input">
+                    </div>
+                    <div class="error-container"></div>
+                    <div class="table-container"></div>
+                </div>
+
+                <h2>Upload Multiple Files</h2>
+                <div class="upload-section" id="multi-upload" data-max-files="2">
+                    <div class="input-group mb-3">
+                        <span class="input-group-text"><button class="btn" onclick="triggerFileInput('multi-upload')">Upload</button></span>
+                    </div>
+                    <div class="error-container"></div>
+                    <div class="table-container"></div>
+                </div>
+
+                <!-- Hidden file inputs -->
+                <input type="file" class="d-none" id="single-upload-input" onchange="handleFileUpload(this, 'single-upload')">
+                <input type="file" class="d-none" id="multi-upload-input" multiple onchange="handleFileUpload(this, 'multi-upload')">
+            </article>
+        </main>
+    </div>
+
+    <script src="/static/js/upload.js"></script>
+    <script>loadExistingFiles();</script>
+</body>
+</html>

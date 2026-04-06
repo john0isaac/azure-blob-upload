@@ -12,6 +12,10 @@ param location string
 @description('Id of the user or app to assign application roles')
 param principalId string = ''
 
+@allowed(['dotnet', 'python'])
+@description('The application framework to deploy (dotnet or python)')
+param framework string = 'dotnet'
+
 param resourceGroupName string = ''
 
 var abbrs = loadJsonContent('./abbreviations.json')
@@ -21,6 +25,21 @@ var tags = {
 }
 
 var resourceToken = toLower(uniqueString(subscription().id, environmentName, location))
+
+var frameworkConfig = {
+  dotnet: {
+    runtimeName: 'dotnetcore'
+    runtimeVersion: '8.0'
+    appCommandLine: ''
+    scmDoBuildDuringDeployment: false
+  }
+  python: {
+    runtimeName: 'python'
+    runtimeVersion: '3.12'
+    appCommandLine: 'startup.sh'
+    scmDoBuildDuringDeployment: true
+  }
+}
 
 resource rg 'Microsoft.Resources/resourceGroups@2021-04-01' = {
   name: !empty(resourceGroupName) ? resourceGroupName : '${abbrs.resourcesResourceGroups}${environmentName}'
@@ -51,8 +70,10 @@ module app 'core/host/appservice.bicep' = {
     location: location
     tags: union(tags, { 'azd-service-name': 'app' })
     appServicePlanId: asp.outputs.id
-    runtimeName: 'dotnetcore'
-    runtimeVersion: '8.0'
+    runtimeName: frameworkConfig[framework].runtimeName
+    runtimeVersion: frameworkConfig[framework].runtimeVersion
+    appCommandLine: frameworkConfig[framework].appCommandLine
+    scmDoBuildDuringDeployment: frameworkConfig[framework].scmDoBuildDuringDeployment
     managedIdentity: true
     appSettings: {
       AZURE_STORAGE_ENDPOINT: storage.outputs.primaryEndpoints.blob

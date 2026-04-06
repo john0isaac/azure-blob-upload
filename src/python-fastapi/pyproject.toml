@@ -1,0 +1,47 @@
+[project]
+name = "azure-blob-upload-fastapi"
+version = "1.0.0"
+description = "Azure Blob Storage File Uploader using FastAPI with WebSocket progress tracking."
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi",
+    "uvicorn[standard]",
+    "azure-storage-blob",
+    "azure-identity",
+    "python-multipart",
+    "python-dotenv",
+]
+
+[dependency-groups]
+dev = [
+    "pytest",
+    "pytest-asyncio",
+    "pytest-cov",
+    "httpx",
+    "ruff",
+]
+
+[tool.ruff]
+line-length = 120
+lint.select = ["E", "F", "I", "UP"]
+target-version = "py312"
+src = ["app"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["app"]
+
+[tool.pytest.ini_options]
+addopts = "-ra"
+testpaths = ["tests"]
+pythonpath = ["."]
+filterwarnings = ["ignore::DeprecationWarning"]
+
+[tool.coverage.report]
+show_missing = true
+
+[tool.hatch.build.targets.wheel]
+packages = ["app"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
